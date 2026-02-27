@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Feed</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- AQUÍ CONSTRUIREMOS TODO -->
+    <!-- ========== NAVBAR ========== -->
+<nav class="navbar navbar-light bg-light border-bottom">
+    <div class="container">
+
+        <!-- Logo izquierda -->
+        <a class="navbar-brand" href="#">📷 Instagram</a>
+
+        <!-- Botones derecha -->
+        <div class="d-flex gap-2">
+
+            <!-- Botón verde -->
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#postModal">
+                Create a new post
+            </button>
+
+            <!-- Dropdown ⚙️ -->
+            <div class="dropdown">
+                <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">
+                    ⚙️
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#">Profile</a></li>
+                    <li><a class="dropdown-item" href="#">Accessibility</a></li>
+                    <li><a class="dropdown-item" href="#">Privacy and Data</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#">Log out</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</nav>
+<!-- ========== CONTENEDOR PRINCIPAL ========== -->
+ <div class="container mt-3" style="max-width: 900px;">
+
+    <!-- Botones de vista -->
+    <div class="d-flex justify-content-center gap-2 mb-3">
+        <button id="btnIndividual" class="btn btn-light">🔲</button>
+        <button id="btnGrid" class="btn btn-primary">⬛</button>
+    </div>
+
+    <!-- Grid de 9 fotos -->
+<div id="vistaGrid" class="row g-1">
+
+    <!-- FOTO 1 -->
+    <div class="col-4">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500" 
+             class="img-fluid w-100" 
+             style="height: 250px; object-fit: cover;"
+             alt="perro">
+    </div>
+
+    <!-- FOTO 2 -->
+    <div class="col-4">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500" 
+             class="img-fluid w-100" 
+             style="height: 250px; object-fit: cover;"
+             alt="amigos">
+    </div>
+
+    <!-- FOTO 3 -->
+    <div class="col-4">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=500" 
+             class="img-fluid w-100" 
+             style="height: 250px; object-fit: cover;"
+             alt="ciudad">
+    </div>
+
+    <!-- FOTO 4 -->
+    <div class="col-4">
+        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500" 
+             class="img-fluid w-100" 
+             style="height: 250px; object-fit: cover;"
+             alt="mujer">
+    </div>
+
+    <!-- FOTO 5 -->
+    <div class="col-4">
+        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=500" 
+             class="img-fluid w-100" 
+             style="height: 250px; object-fit: cover;"
+             alt="torre">
+    </div>
+
+    <!-- FOTO 6 -->
+    <div class="col-4">
+        <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=500" 
+             class="img-fluid w-100" 
+             style="height: 250px; object-fit: cover;"
+             alt="deporte">
+    </div>
+
+    <!-- FOTO 7 -->
+    <div class="col-4">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500" 
+             class="img-fluid w-100" 
+             style="height: 250px; object-fit: cover;"
+             alt="hombre">
+    </div>
+
+    <!-- FOTO 8 -->
+    <div class="col-4">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500" 
+             class="img-fluid w-100" 
+             style="height: 250px; object-fit: cover;"
+             alt="mujer2">
+    </div>
+
+    <!-- FOTO 9 -->
+    <div class="col-4">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500" 
+             class="img-fluid w-100" 
+             style="height: 250px; object-fit: cover;"
+             alt="playa">
+    </div>
+
+</div>
+<!-- Vista individual (1 foto) -->
+<div id="vistaIndividual" class="d-none">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-6">
+            <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between">
+      <span><strong>My Crazy dog Spark!</strong></span>
+      <span class="text-muted">08/26</span>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600"
+         class="card-img-top" alt="perro feliz">
+
+    <div class="card-body">
+      <p class="mb-1"><strong>204 Likes</strong></p>
+      <p class="card-text text-muted">
+        This is an example of a very good photo that you can post on instagram
+      </p>
+    </div>
+  </div>
+
+  <!-- POST 2 -->
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between">
+      <span><strong>The greatness of Croatia</strong></span>
+      <span class="text-muted">04/09</span>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800"
+         class="card-img-top" alt="croacia">
+
+    <div class="card-body">
+      <p class="mb-1"><strong>189 Likes</strong></p>
+      <p class="card-text text-muted">
+        Another awesome place to visit.
+      </p>
+    </div>
+  </div>
+
+  <!-- POST 3 -->
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between">
+      <span><strong>Friends forever</strong></span>
+      <span class="text-muted">01/15</span>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800"
+         class="card-img-top" alt="amigos">
+
+    <div class="card-body">
+      <p class="mb-1"><strong>321 Likes</strong></p>
+      <p class="card-text text-muted">
+        Good moments with good people.
+      </p>
+    </div>
+  </div>
+
+</div>
+<!-- POST 4 -->
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between">
+    <span><strong>City vibes</strong></span>
+    <span class="text-muted">02/20</span>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800"
+       class="card-img-top" alt="ciudad">
+
+  <div class="card-body">
+    <p class="mb-1"><strong>150 Likes</strong></p>
+    <p class="card-text text-muted">
+      Exploring new places.
+    </p>
+  </div>
+</div>
+<!-- POST 5 -->
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between">
+    <span><strong>Portrait mood</strong></span>
+    <span class="text-muted">03/02</span>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800"
+       class="card-img-top" alt="retrato">
+
+  <div class="card-body">
+    <p class="mb-1"><strong>412 Likes</strong></p>
+    <p class="card-text text-muted">
+      Feeling confident today.
+    </p>
+  </div>
+</div>
+
+<!-- POST 6 -->
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between">
+    <span><strong>Travel time</strong></span>
+    <span class="text-muted">04/10</span>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=800"
+       class="card-img-top" alt="viaje">
+
+  <div class="card-body">
+    <p class="mb-1"><strong>289 Likes</strong></p>
+    <p class="card-text text-muted">
+      Adventures are the best therapy.
+    </p>
+  </div>
+</div>
+<!-- POST 7 -->
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between">
+    <span><strong>Mountain escape</strong></span>
+    <span class="text-muted">05/18</span>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800"
+       class="card-img-top" alt="montaña">
+
+  <div class="card-body">
+    <p class="mb-1"><strong>530 Likes</strong></p>
+    <p class="card-text text-muted">
+      Nature heals everything.
+    </p>
+  </div>
+</div>
+<!-- POST 8 -->
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between">
+    <span><strong>Beach sunset</strong></span>
+    <span class="text-muted">06/07</span>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800"
+       class="card-img-top" alt="playa">
+
+  <div class="card-body">
+    <p class="mb-1"><strong>670 Likes</strong></p>
+    <p class="card-text text-muted">
+      Chasing sunsets.
+    </p>
+  </div>
+</div>
+
+<!-- POST 9 -->
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between">
+    <span><strong>City lights</strong></span>
+    <span class="text-muted">07/22</span>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800"
+       class="card-img-top" alt="ciudad noche">
+
+  <div class="card-body">
+    <p class="mb-1"><strong>842 Likes</strong></p>
+    <p class="card-text text-muted">
+      Nights full of stories.
+    </p>
+  </div>
+</div>
+
+            <!-- CARD -->
+            
+<div class="modal fade" id="postModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Create a new post</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <label class="form-label">Caption:</label>
+        <textarea class="form-control mb-3" placeholder="Add the caption of your post here"></textarea>
+
+        <div>
+          <button class="btn btn-light">📷</button>
+          <button class="btn btn-light">📍</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-success">Publish</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const btnIndividual = document.getElementById("btnIndividual");
+  const btnGrid = document.getElementById("btnGrid");
+
+  const vistaGrid = document.getElementById("vistaGrid");
+  const vistaIndividual = document.getElementById("vistaIndividual");
+function mostrarGrid() {
+  // Mostrar grid
+  vistaGrid.classList.remove("d-none");
+
+  // Ocultar individual
+  vistaIndividual.classList.add("d-none");
+
+  // Cambiar botones
+  btnGrid.classList.add("btn-primary");
+  btnGrid.classList.remove("btn-light");
+
+  btnIndividual.classList.add("btn-light");
+  btnIndividual.classList.remove("btn-primary");
+}
+
+function mostrarIndividual() {
+  // Mostrar individual
+  vistaIndividual.classList.remove("d-none");
+
+  // Ocultar grid
+  vistaGrid.classList.add("d-none");
+
+  // Cambiar botones
+  btnIndividual.classList.add("btn-primary");
+  btnIndividual.classList.remove("btn-light");
+
+  btnGrid.classList.add("btn-light");
+  btnGrid.classList.remove("btn-primary");
+}
+btnGrid.addEventListener("click", mostrarGrid);
+btnIndividual.addEventListener("click", mostrarIndividual);
+</script>
+</body>
+</html>
